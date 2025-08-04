@@ -30,19 +30,16 @@
 		<java.version>17</java.version>
 	</properties>
 	<dependencies>
-		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
 			<scope>runtime</scope>
 			<optional>true</optional>
 		</dependency>
-		
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -59,16 +56,12 @@
             <artifactId>arangodb-java-driver-shaded</artifactId>
             <version>7.17.0</version>
         </dependency>
-
         <!-- Spring Data ArangoDB -->
         <dependency>
             <groupId>com.arangodb</groupId>
             <artifactId>arangodb-spring-data</artifactId>
             <version>4.5.0</version>
         </dependency>
-
-
-
 	</dependencies>
 
 	<build>
@@ -102,7 +95,7 @@
       <artifactId>maven-surefire-plugin</artifactId>
       <version>3.0.0-M7</version>
       <configuration>
-        <skipTests>true</skipTests> <!-- Add this -->
+        <skipTests>true</skipTests> 
       </configuration>
     </plugin>
 		</plugins>

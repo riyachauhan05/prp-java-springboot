@@ -29,4 +29,9 @@ public class TransactionService {
     public void deleteTransaction(String id) {
         transactionRepository.deleteById(id);
     }
+
+    public Transaction updateTransaction(Transaction transaction) {
+        return transactionRepository.save(transaction);
+    }
+
 }

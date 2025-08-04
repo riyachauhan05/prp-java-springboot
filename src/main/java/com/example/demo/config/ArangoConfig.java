@@ -18,7 +18,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Configuration class for setting up the ArangoDB connection.
  */
-@Configuration //spring configuration class
+@Configuration // spring configuration class
 public class ArangoConfig implements ArangoConfiguration {
 
     @Value("${arangodb.spring.data.hosts}")

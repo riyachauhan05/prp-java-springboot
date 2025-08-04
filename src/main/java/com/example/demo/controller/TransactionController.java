@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/transactions")
+@RequestMapping("/api/transactions") // Sets the base URL for all endpoints
 public class TransactionController {
 
     @Autowired
@@ -22,7 +22,7 @@ public class TransactionController {
     public ResponseEntity<Transaction> createTransaction(@RequestBody Transaction transaction) {
         Transaction created = transactionService.createTransaction(transaction);
         return ResponseEntity.created(URI.create("/api/transactions/" + created.getId()))
-                             .body(created); 
+                .body(created);
     }
 
     // Get transaction by ID
@@ -30,7 +30,7 @@ public class TransactionController {
     public ResponseEntity<Transaction> getTransactionById(@PathVariable String id) {
         Optional<Transaction> transaction = transactionService.getTransactionById(id);
         return transaction.map(ResponseEntity::ok)
-                          .orElse(ResponseEntity.notFound().build()); 
+                .orElse(ResponseEntity.notFound().build());
     }
 
     // Get all transactions
@@ -46,9 +46,24 @@ public class TransactionController {
         Optional<Transaction> transaction = transactionService.getTransactionById(id);
         if (transaction.isPresent()) {
             transactionService.deleteTransaction(id);
-            return ResponseEntity.noContent().build(); 
+            return ResponseEntity.noContent().build();
         } else {
-            return ResponseEntity.notFound().build(); 
+            return ResponseEntity.notFound().build();
         }
     }
+
+    // Update transaction by ID
+    @PutMapping("/{id}")
+    public ResponseEntity<Transaction> updateTransaction(@PathVariable String id,
+            @RequestBody Transaction updatedTransaction) {
+        Optional<Transaction> existingTransaction = transactionService.getTransactionById(id);
+        if (existingTransaction.isPresent()) {
+            updatedTransaction.setId(id); // Ensure the ID remains the same
+            Transaction updated = transactionService.updateTransaction(updatedTransaction);
+            return ResponseEntity.ok(updated); // 200 OK with updated transaction
+        } else {
+            return ResponseEntity.notFound().build(); // 404 if transaction doesn't exist
+        }
+    }
+
 }
